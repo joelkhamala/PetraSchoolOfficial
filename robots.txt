@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://petraschoolsirisia.sc.ke/sitemap.xml
+Sitemap: https://www.petraschoolsirisia.sc.ke/sitemap.xml

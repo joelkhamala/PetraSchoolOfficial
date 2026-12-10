@@ -1,6 +1,6 @@
 PETRA EDUCATION CENTRE – WEBSITE
 ================================
-Live at: https://petraschoolsirisia.sc.ke
+Live at: https://www.petraschoolsirisia.sc.ke  (petraschoolsirisia.sc.ke redirects here)
 Source:  https://github.com/joelkhamala/PetraSchoolOfficial (GitHub Pages, main branch)
 
 Keep the CNAME file in the repository: it connects GitHub Pages to the domain.
