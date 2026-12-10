@@ -1,5 +1,16 @@
 /* Petra Education Centre – site scripts */
 (() => {
+  // Page loader: hide when the page has loaded, or after 3 s at most
+  const root = document.documentElement, loader = document.querySelector('.loader');
+  const hideLoader = () => {
+    if (!root.classList.contains('js-loading')) return;
+    if (loader) { loader.classList.add('done'); setTimeout(() => root.classList.remove('js-loading'), 500); }
+    else root.classList.remove('js-loading');
+  };
+  if (document.readyState === 'complete') hideLoader(); else window.addEventListener('load', hideLoader, { once: true });
+  setTimeout(hideLoader, 3000);
+  window.addEventListener('pageshow', e => { if (e.persisted) hideLoader(); });
+
   // WhatsApp enquiries go to the first number on the 2027 posters. Change here if needed.
   const WHATSAPP = '254729351421';
   const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
