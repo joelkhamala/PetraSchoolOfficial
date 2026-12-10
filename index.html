@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=65af3532">
+<link rel="stylesheet" href="assets/css/style.css?v=efe5d019">
 <script>document.documentElement.classList.add('js-loading')</script>
 </head>
 <body>
@@ -75,16 +75,59 @@
 </header>
 
 <main id="main">
-<section class="hero">
-    <div class="slot"><img src="images/kicc-group.jpg" alt="Petra Education Centre learners and teachers on an educational trip to KICC, Nairobi" fetchpriority="high" width="1323" height="882"></div>
-    <div class="wrap hero-inner">
-      <span class="badge">Admissions open for 2027 · Interviews ongoing</span>
-      <h1>Like stars, we <em>never fade.</em></h1>
-      <p>ECDE, primary and junior secondary education in Sirisia, Bungoma West. A day and boarding school where every learner is guided to shine.</p>
-      <div class="actions">
-        <a href="admissions.html#apply" class="btn btn-gold">Apply for 2027 →</a>
-        <a href="contact.html" class="btn btn-ghost">Contact Us</a>
+<section class="hero hero-slider" aria-roledescription="carousel" aria-label="Highlights from Petra Education Centre">
+    <div class="hs-track">
+      <div class="hs-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5">
+        <div class="hs-media"><img src="images/kicc-group.jpg" alt="Petra Education Centre learners and teachers on an educational trip to KICC, Nairobi" style="object-position:62% 40%" fetchpriority="high" width="1323" height="882"></div>
+        <div class="wrap hero-inner">
+          <span class="badge">Admissions open for 2027 · Interviews ongoing</span>
+          <h1 class="hs-title">Like stars, we <em>never fade.</em></h1>
+          <p>ECDE, primary and junior secondary education in Sirisia, Bungoma West. A day and boarding school where every learner is guided to shine.</p>
+          <div class="actions"><a href="admissions.html#enquire" class="btn btn-gold">Apply for 2027 →</a><a href="contact.html" class="btn btn-ghost">Contact Us</a></div>
+        </div>
       </div>
+      <div class="hs-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true" inert>
+        <div class="hs-media"><img src="images/new-g9parliarment.jpg" alt="Grade 9 learners and teachers at the National Assembly, Nairobi" style="object-position:50% 45%" loading="lazy" decoding="async" width="1600" height="1067"></div>
+        <div class="wrap hero-inner">
+          <span class="badge">Learning beyond the classroom</span>
+          <h2 class="hs-title">From Sirisia to <em>Parliament.</em></h2>
+          <p>Educational trips to the National Assembly, KICC and Kisumu International Airport bring lessons to life.</p>
+          <div class="actions"><a href="student-life.html" class="btn btn-gold">Student Life →</a><a href="gallery.html" class="btn btn-ghost">View Gallery</a></div>
+        </div>
+      </div>
+      <div class="hs-slide navy" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true" inert>
+        <div class="hs-media"><img src="images/new-img-20230202-090932-746.jpg" alt="Junior secondary learners in navy and white uniform" style="object-position:50% 30%" loading="lazy" decoding="async" width="1200" height="1600"></div>
+        <div class="wrap hero-inner">
+          <span class="badge">Junior Secondary · Grade 7 – 9</span>
+          <h2 class="hs-title">Ready for senior school, <em>ready for life.</em></h2>
+          <p>Nine CBE learning areas, science practicals and career guidance for every pathway.</p>
+          <div class="actions"><a href="programmes.html" class="btn btn-gold">Our Programmes →</a><a href="parents.html#fees" class="btn btn-ghost">2027 Fees</a></div>
+        </div>
+      </div>
+      <div class="hs-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true" inert>
+        <div class="hs-media"><img src="images/new-img-20221201-151825-718.jpg" alt="Graduates in gowns and garlands at the 2022 graduation ceremony" style="object-position:50% 40%" loading="lazy" decoding="async" width="1600" height="1200"></div>
+        <div class="wrap hero-inner">
+          <span class="badge">Celebrating every milestone</span>
+          <h2 class="hs-title">Every learner <em>shines.</em></h2>
+          <p>From ECDE graduation to KJSEA, we celebrate growth, talent and good character.</p>
+          <div class="actions"><a href="about.html" class="btn btn-gold">About Petra →</a><a href="alumni.html" class="btn btn-ghost">Our Alumni</a></div>
+        </div>
+      </div>
+      <div class="hs-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true" inert>
+        <div class="hs-media"><img src="images/new-img20181120125412.jpg" alt="Parents, pupils and the community celebrating KCPE results in Sirisia" style="object-position:50% 35%" loading="lazy" decoding="async" width="1600" height="1200"></div>
+        <div class="wrap hero-inner">
+          <span class="badge">A decade of KCPE excellence</span>
+          <h2 class="hs-title">A proud record, <em>a bright future.</em></h2>
+          <p>Ten KCPE classes from 2014 to 2023, and a pioneer KJSEA class in 2025. Join the Petra family.</p>
+          <div class="actions"><a href="admissions.html#enquire" class="btn btn-gold">Book an Interview →</a><a href="downloads.html" class="btn btn-ghost">Downloads &amp; Notices</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="hs-ui wrap">
+      <button class="hs-arrow hs-prev" type="button" aria-label="Previous slide">&#8249;</button>
+      <div class="hs-dots" role="group" aria-label="Choose a slide"><button type="button" class="hs-dot is-active" aria-label="Slide 1" aria-current="true"><i></i></button><button type="button" class="hs-dot" aria-label="Slide 2"><i></i></button><button type="button" class="hs-dot" aria-label="Slide 3"><i></i></button><button type="button" class="hs-dot" aria-label="Slide 4"><i></i></button><button type="button" class="hs-dot" aria-label="Slide 5"><i></i></button></div>
+      <button class="hs-arrow hs-next" type="button" aria-label="Next slide">&#8250;</button>
+      <button class="hs-pause" type="button" aria-label="Pause slideshow" aria-pressed="false"><span class="ps">&#10074;&#10074;</span><span class="pl">&#9654;</span></button>
     </div>
   </section>
 
@@ -95,6 +138,11 @@
       <div class="stat"><b>Day &amp; Boarding</b><span>Options for every family</span></div>
       <div class="stat"><b>4 Jan 2027</b><span>Term 1 opens</span></div>
     </div>
+  </div>
+
+  <div class="ticker" role="region" aria-label="School announcements">
+    <span class="tk-label">Latest</span>
+    <div class="tk-view"><div class="tk-move"><ul><li><a href="admissions.html#enquire">Term 1 2027 opens on Monday, 4 January</a></li><li><a href="parents.html#fees">2027 fee structure published</a></li><li><a href="parents.html#calendar">KPSEA &amp; KJSEA: 1 – 5 November 2027</a></li><li><a href="alumni.html#connect">Former pupils: join the alumni network</a></li><li><a href="about.html">1st &amp; 2nd in every item at the 2026 sub-county music festival</a></li><li><a href="admissions.html#enquire">Day &amp; boarding places available for 2027</a></li><li><a href="docs/petra-calendar-2027.ics">Add the 2027 school calendar to your phone</a></li><li><a href="contact.html">Call or WhatsApp 0726 891 072</a></li></ul><ul aria-hidden="true"><li><a href="admissions.html#enquire" tabindex="-1">Term 1 2027 opens on Monday, 4 January</a></li><li><a href="parents.html#fees" tabindex="-1">2027 fee structure published</a></li><li><a href="parents.html#calendar" tabindex="-1">KPSEA &amp; KJSEA: 1 – 5 November 2027</a></li><li><a href="alumni.html#connect" tabindex="-1">Former pupils: join the alumni network</a></li><li><a href="about.html" tabindex="-1">1st &amp; 2nd in every item at the 2026 sub-county music festival</a></li><li><a href="admissions.html#enquire" tabindex="-1">Day &amp; boarding places available for 2027</a></li><li><a href="docs/petra-calendar-2027.ics" tabindex="-1">Add the 2027 school calendar to your phone</a></li><li><a href="contact.html" tabindex="-1">Call or WhatsApp 0726 891 072</a></li></ul></div></div>
   </div>
 
   <section style="padding-bottom:0">
@@ -301,6 +349,6 @@
   <p class="lb-cap"></p>
   <button class="lb-btn lb-next" aria-label="Next image">›</button>
 </div>
-<script src="assets/js/main.js?v=65af3532"></script>
+<script src="assets/js/main.js?v=efe5d019"></script>
 </body>
 </html>
