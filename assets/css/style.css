@@ -743,3 +743,8 @@
 @media (max-width:860px){.alumni-feature{grid-template-columns:1fr}}
 /* header with nine menu items */
 @media (min-width:1181px) and (max-width:1320px){.menu{gap:.8rem}.menu a{font-size:.84rem}.menu .btn{padding:.55rem .95rem}}
+
+/* ================= Round 10: single admission poster ================= */
+.poster-stack:has(.p-solo){aspect-ratio:auto;display:flex;flex-direction:column;align-items:center}
+.poster.p-solo{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:min(78%,420px);transform:rotate(-2deg)}
+.poster-stack:has(.p-solo) .stack-hint{position:static;margin-top:1.2rem}

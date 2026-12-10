@@ -12,7 +12,7 @@
   window.addEventListener('pageshow', e => { if (e.persisted) hideLoader(); });
 
   // WhatsApp enquiries go to the first number on the 2027 posters. Change here if needed.
-  const WHATSAPP = '254729351421';
+  const WHATSAPP = '254726891072';
   const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
   document.querySelectorAll('.js-wa').forEach(a => {
     a.href = waLink(a.dataset.msg || 'Hello Petra Education Centre, I would like to make an enquiry.');
