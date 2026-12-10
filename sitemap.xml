@@ -103,4 +103,11 @@
     <priority>0.7</priority>
     <image:image><image:loc>https://www.petraschoolsirisia.sc.ke/images/kicc-group.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://www.petraschoolsirisia.sc.ke/privacy.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.petraschoolsirisia.sc.ke/images/grade9-class.jpg</image:loc></image:image>
+  </url>
 </urlset>

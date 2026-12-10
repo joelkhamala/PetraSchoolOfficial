@@ -20,6 +20,8 @@ PAGES
   student-life.html  Boarding, educational trips, sports, celebrations
   gallery.html       Photo gallery with filters and the 2027 posters
   contact.html       Phone numbers, WhatsApp, email, map, enquiry form
+  privacy.html       Privacy Notice (Data Protection Act, 2019)
+  media-consent.html Printable photo & media consent form for parents
   404.html           "Page not found" page (used by web hosts)
 
 FOLDERS
