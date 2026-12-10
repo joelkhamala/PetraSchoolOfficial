@@ -728,3 +728,18 @@
 @keyframes loaderBar{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){.loader-ring,.loader-mark img,.loader .bar i{animation:none}}
 @media print{.loader{display:none!important}}
+
+/* ================= Round 9: alumni page ================= */
+.alumni-feature{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem;max-width:1000px;margin:0 auto}
+.alum{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.alum-top{background:linear-gradient(135deg,var(--maroon) 0%,var(--maroon-dark) 60%,var(--black) 100%);color:var(--white);padding:1.4rem 1.5rem;display:flex;gap:1rem;align-items:center}
+.alum-top .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--white);color:var(--maroon);display:grid;place-items:center;font-weight:800;font-size:1.25rem}
+.alum-top small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#f2c3ca;font-weight:800}
+.alum-top b{display:block;font-size:1.2rem;line-height:1.25}
+.alum-body{padding:1.3rem 1.5rem 1.5rem}
+.alum-body p{color:var(--muted);font-size:.95rem}
+.alum-body .tag{display:inline-block;margin-top:.9rem;font-size:.75rem;font-weight:800;background:var(--maroon-tint);color:var(--maroon);padding:.3rem .7rem;border-radius:999px}
+.ach .more-link{margin-top:.7rem;font-size:.85rem;position:relative;z-index:1}
+@media (max-width:860px){.alumni-feature{grid-template-columns:1fr}}
+/* header with nine menu items */
+@media (min-width:1181px) and (max-width:1320px){.menu{gap:.8rem}.menu a{font-size:.84rem}.menu .btn{padding:.55rem .95rem}}

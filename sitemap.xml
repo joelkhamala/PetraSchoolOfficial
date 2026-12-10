@@ -73,6 +73,14 @@
     <image:image><image:loc>https://www.petraschoolsirisia.sc.ke/images/graduation.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.petraschoolsirisia.sc.ke/alumni.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.petraschoolsirisia.sc.ke/images/graduation.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.petraschoolsirisia.sc.ke/images/class-assembly.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.petraschoolsirisia.sc.ke/gallery.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
