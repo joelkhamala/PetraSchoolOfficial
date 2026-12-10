@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=c19efcbb">
+<link rel="stylesheet" href="assets/css/style.css?v=65af3532">
 <script>document.documentElement.classList.add('js-loading')</script>
 </head>
 <body>
@@ -40,6 +40,8 @@
   <p>Like stars, we never fade</p>
 </div>
 <a class="skip" href="#main">Skip to content</a>
+<div class="announce" id="announce" role="region" aria-label="School notice" data-id="t1-2027-open" data-start="2026-12-01" data-until="2027-01-04"><div class="wrap"><p><b>Notice:</b> Term 1 opens Monday, 4 January 2027. Interviews for 2027 admission are ongoing. <a href="admissions.html#enquire">Book an interview &rarr;</a></p><button type="button" class="an-x" aria-label="Dismiss notice">&times;</button></div></div>
+<script>(function(){var b=document.getElementById('announce');if(!b)return;var t=new Date().toISOString().slice(0,10),k='petra-notice-'+b.dataset.id,d=false;try{d=localStorage.getItem(k)==='1'}catch(e){}if(d||t<b.dataset.start||t>b.dataset.until){b.remove();return}b.querySelector('.an-x').addEventListener('click',function(){try{localStorage.setItem(k,'1')}catch(e){}b.remove()})})();</script>
 <div class="topbar">
   <div class="wrap">
     <div class="tb-left">
@@ -95,6 +97,11 @@
           <tbody><tr><td>Term 1</td><td>4 Jan 2027</td><td>19 – 28 Feb 2027</td><td>9 Apr 2027</td></tr><tr class="hol"><td>April holiday</td><td>10 Apr 2027</td><td>–</td><td>2 May 2027</td></tr><tr><td>Term 2</td><td>3 May 2027</td><td>9 – 20 Jun 2027</td><td>30 Jul 2027</td></tr><tr class="hol"><td>August holiday</td><td>31 Jul 2027</td><td>–</td><td>29 Aug 2027</td></tr><tr><td>Term 3</td><td>30 Aug 2027</td><td>No half-term</td><td>5 Nov 2027</td></tr><tr class="hol"><td>December holiday</td><td>6 Nov 2027</td><td>–</td><td>3 Jan 2028</td></tr></tbody></table></div>
         <p class="note">Ministry of Education 2027 calendar for pre-primary, primary and junior schools. National assessments (KPSEA for Grade 6 and KJSEA for Grade 9) run 1 – 5 Nov 2027. The school will confirm any changes.</p>
       </div>
+      <div class="cal-actions reveal">
+          <a class="btn btn-gold" href="docs/petra-calendar-2027.ics" download>Add 2027 dates to my phone calendar</a>
+          <a class="btn btn-ghost-dark" href="downloads.html">All downloads &amp; notices</a>
+        </div>
+        <p class="note center">Works with Google Calendar, Samsung and iPhone calendars. Term openings include a reminder the evening before.</p>
     </div>
   </section>
 
@@ -259,6 +266,32 @@
           <div class="row2"><span>Account no.</span><b>010500100450</b><button class="copy-btn" type="button" data-copy="010500100450">Copy</button></div></div>
       </div>
       <p class="note center">After paying through a bank or Ng'arisha, send the deposit message to the school secretary so a receipt can be issued.</p>
+      <div class="fee-lead reveal">
+        <div>
+          <span class="eyebrow">Fees on your phone</span>
+          <h3>Get the 2027 fees for your child's grade</h3>
+          <p>Tell us the grade and we'll send the fee structure on WhatsApp, and answer any questions about admission. Or download the PDF straight away.</p>
+          <a class="btn btn-navy" href="docs/petra-fee-structure-2027.pdf" download>Download fee structure (PDF)</a>
+        </div>
+        <form class="fee-form" novalidate aria-label="Request the fee structure on WhatsApp">
+          <div class="row">
+            <label>Your name<input name="name" required autocomplete="name" maxlength="80"></label>
+            <label>Phone number<input type="tel" name="phone" required autocomplete="tel" maxlength="20" placeholder="07XX XXX XXX"></label>
+          </div>
+          <div class="row">
+            <label>Grade
+              <select name="grade" required><option value="">Select&hellip;</option><option>PP1</option><option>PP2</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+            </label>
+            <label>Day or boarding
+              <select name="mode" required><option value="">Select&hellip;</option><option>Day scholar</option><option>Boarder</option><option>Not sure yet</option></select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" name="visit"> I'd also like to book a school visit or interview</label>
+          <button class="btn btn-gold" type="submit">Send me the fees on WhatsApp</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+          <p class="privacy-note">We use your details only to reply to you. <a href="privacy.html">Privacy Notice</a>.</p>
+        </form>
+      </div>
 
       <div class="center section-head reveal" style="margin:3rem 0 0">
         <span class="eyebrow">Official Documents</span>
@@ -292,7 +325,7 @@
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="about.html">About</a></li><li><a href="programmes.html">Programmes</a></li><li><a href="admissions.html">Admissions</a></li><li><a href="parents.html">Parents</a></li><li><a href="student-life.html">Student Life</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="programmes.html">Programmes</a></li><li><a href="admissions.html">Admissions</a></li><li><a href="parents.html">Parents</a></li><li><a href="student-life.html">Student Life</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li><li><a href="downloads.html">Downloads &amp; Notices</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>
@@ -309,7 +342,7 @@
     <div class="copy"><span>© <span id="yr"></span> Petra Education Centre · Sirisia</span><span class="foot-legal"><a href="privacy.html">Privacy Notice</a><a href="media-consent.html">Media Consent Form</a></span></div>
   </div>
 </footer>
-<a class="fab-wa js-wa" href="#" aria-label="Chat with the school on WhatsApp" title="WhatsApp us" data-msg="Hello Petra Education Centre, I would like to make an enquiry."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3Z"/></svg></a>
+<a class="fab-wa js-wa" href="#" aria-label="Chat with the school on WhatsApp" title="WhatsApp admissions: 0726 891 072" data-msg="Hello Petra Education Centre, I would like to enquire about admission for 2027."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3Z"/></svg></a>
 <button class="to-top" type="button" aria-label="Back to top">↑</button>
 <nav class="mobile-bar" aria-label="Quick actions">
   <a href="tel:+254726891072"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Call</a>
@@ -323,6 +356,6 @@
   <p class="lb-cap"></p>
   <button class="lb-btn lb-next" aria-label="Next image">›</button>
 </div>
-<script src="assets/js/main.js?v=c19efcbb"></script>
+<script src="assets/js/main.js?v=65af3532"></script>
 </body>
 </html>

@@ -764,3 +764,70 @@ a[href^="mailto:"]{overflow-wrap:anywhere;word-break:break-word}
 .cal-wrap,.tscroll{min-width:0;max-width:100%}
 *:has(> .cal-wrap),*:has(> .tscroll){min-width:0}
 p,li,h2,td{overflow-wrap:anywhere}
+
+/* ================= Round 12: intake features ================= */
+.btn-ghost-dark{background:transparent;color:var(--black);border:2px solid var(--line)}
+.btn-ghost-dark:hover{border-color:var(--maroon);color:var(--maroon)}
+/* announcement bar */
+.announce{background:var(--navy);color:#fff;font-size:.86rem}
+.announce .wrap{display:flex;align-items:center;gap:.8rem;padding-top:.55rem;padding-bottom:.55rem}
+.announce p{flex:1;margin:0;line-height:1.4}
+.announce a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.announce .an-x{flex:none;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:30px;height:30px;font-size:1.2rem;line-height:1;cursor:pointer}
+.announce .an-x:hover{background:rgba(255,255,255,.28)}
+@media (max-width:600px){.announce{font-size:.8rem}.announce a{white-space:normal}}
+/* checkbox labels */
+label.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500;color:var(--muted);font-size:.85rem;line-height:1.45}
+label.check input{width:18px;height:18px;flex:none;margin-top:.1rem;accent-color:var(--maroon);padding:0}
+label.check a{color:var(--maroon)}
+/* multi-step form */
+.admission-form fieldset{border:0;padding:0;margin:0;display:grid;gap:1rem;min-width:0}
+.admission-form legend{font-weight:800;color:var(--maroon);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem;padding:0}
+.ms-progress{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;padding:0;margin:0 0 .3rem;counter-reset:none}
+.ms-progress li{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.72rem;font-weight:700;color:var(--muted);position:relative}
+.ms-progress li::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}
+.ms-progress li:first-child::before{display:none}
+.ms-progress i{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--off);border:2px solid var(--line);color:var(--muted);font-size:.85rem;position:relative;z-index:1}
+.ms-progress li.on{color:var(--maroon)}
+.ms-progress li.on i{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.ms-progress li.on::before{background:var(--maroon)}
+.js .admission-form .ms-step:not(.active){display:none}
+.ms-nav{display:flex;justify-content:space-between;gap:.8rem}
+.ms-nav [data-ms="next"]{margin-left:auto}
+.ms-title{font-weight:800;color:var(--black)}
+.ms-sum{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1rem;margin:0;background:var(--off);border-radius:12px;padding:1rem 1.1rem;font-size:.9rem}
+.ms-sum dt{color:var(--muted);font-weight:600}
+.ms-sum dd{margin:0;color:var(--black);font-weight:700;overflow-wrap:anywhere}
+.ms-send{display:flex;gap:.7rem;flex-wrap:wrap}
+.ms-review{display:grid;gap:1rem}
+.ms-review[hidden]{display:none}
+.join-mini{list-style:none;counter-reset:jm;padding:0;margin:1.6rem 0 0;display:grid;gap:.7rem}
+.join-mini li{counter-increment:jm;display:flex;gap:.8rem;align-items:baseline;color:var(--muted);font-size:.92rem}
+.join-mini li::before{content:counter(jm);flex:none;width:26px;height:26px;border-radius:50%;background:var(--maroon);color:#fff;font-weight:800;font-size:.8rem;display:grid;place-items:center}
+.join-mini b{color:var(--black);margin-right:.25rem}
+@media (max-width:420px){.admission-form{padding:1.3rem}.ms-progress li{font-size:.64rem}}
+/* fee request */
+.fee-lead{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1.15fr;gap:1.6rem;align-items:center;background:linear-gradient(135deg,var(--navy-tint),#fff);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px)}
+.fee-lead h3{font-size:1.45rem;margin:.3rem 0 .6rem;color:var(--black)}
+.fee-lead p{color:var(--muted);margin-bottom:1.2rem}
+.fee-lead .fee-form{box-shadow:none}
+@media (max-width:860px){.fee-lead{grid-template-columns:1fr}}
+.cal-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:1.6rem}
+/* noticeboard + downloads */
+.notices{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.notice{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--maroon);border-radius:14px;padding:1.3rem 1.4rem;box-shadow:var(--shadow)}
+.notice:first-child{border-left-color:var(--navy)}
+.n-date{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.notice h3{font-size:1.08rem;margin:.35rem 0 .45rem}
+.notice p{color:var(--muted);font-size:.92rem;margin-bottom:.7rem}
+.notice a{color:var(--maroon);font-weight:800;font-size:.88rem;text-decoration:none}
+.dls{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem}
+.dl{display:flex;align-items:center;gap:1rem;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.dl:hover{transform:translateY(-3px);border-color:var(--maroon)}
+.dl-ic{flex:none;width:48px;height:48px;border-radius:12px;background:var(--maroon-tint);display:grid;place-items:center;color:var(--maroon)}
+.dl-t{flex:1;min-width:0}
+.dl-t b{display:block;color:var(--black)}
+.dl-t small{color:var(--muted);font-size:.82rem}
+.dl-k{flex:none;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--navy);color:#fff;padding:.3rem .55rem;border-radius:999px}
+@media print{.announce{display:none!important}}
+.admission-form [hidden]{display:none!important}

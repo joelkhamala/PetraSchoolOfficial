@@ -111,6 +111,94 @@
     });
   });
 
+  // ---------- Shared helpers for intake forms ----------
+  const validPhone = v => /^(\+?254|0)?[17]\d{8}$/.test((v || '').replace(/[\s\-()]/g, ''));
+  const showMsg = (el, t, err) => { if (!el) return; el.textContent = t; el.className = 'form-msg' + (err ? ' err' : ''); el.style.display = t ? 'block' : 'none'; };
+
+  // ---------- Multi-step admission form ----------
+  document.querySelectorAll('form.admission-form').forEach(form => {
+    document.documentElement.classList.add('js');
+    const steps = [...form.querySelectorAll('.ms-step')];
+    const review = form.querySelector('.ms-review');
+    const sum = form.querySelector('.ms-sum');
+    const back = form.querySelector('[data-ms="back"]');
+    const next = form.querySelector('[data-ms="next"]');
+    const dots = [...form.querySelectorAll('.ms-progress li')];
+    const msg = form.querySelector('.form-msg');
+    const dateIn = form.querySelector('input[name="date"]');
+    const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    if (dateIn) { const t = new Date(); t.setDate(t.getDate() + 1); dateIn.min = iso(t); const m = new Date(); m.setMonth(m.getMonth() + 6); dateIn.max = iso(m); }
+    let cur = 0;
+    const data = () => Object.fromEntries(new FormData(form));
+    const fmtDate = v => { if (!v) return ''; const d = new Date(v + 'T00:00:00'); return d.toLocaleDateString('en-KE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
+    const lines = d => [
+      ['Parent/guardian', d.name], ['Phone', d.phone], ['Relationship', d.relation], ['Lives in', d.area],
+      ['Child', d.child], ['Grade (2027)', d.grade], ['Day/Boarding', d.mode], ['Current school', d.school],
+      ['Interview', [fmtDate(d.date), d.time].filter(Boolean).join(', ')], ['Heard about us', d.source], ['Notes', d.message]
+    ].filter(([, v]) => v && String(v).trim());
+    const checkStep = i => {
+      const d = data();
+      if (i === 0) {
+        if (!d.name?.trim()) return 'Please enter your name.';
+        if (!validPhone(d.phone)) return 'Please enter a valid Kenyan phone number, e.g. 0712 345 678.';
+      }
+      if (i === 1 && (!d.grade || !d.mode)) return 'Please choose the grade and whether your child will be a day scholar or boarder.';
+      if (i === 2) {
+        if (!d.date) return 'Please choose a preferred interview date.';
+        if (dateIn.min && d.date < dateIn.min) return 'Please choose a date from tomorrow onwards.';
+        const day = new Date(d.date + 'T00:00:00').getDay();
+        if (day === 0 || day === 6) return 'Please choose a weekday (Monday to Friday).';
+        if (!d.time) return 'Please choose morning or afternoon.';
+        if (!d.consent) return 'Please tick the box to agree that the school may contact you.';
+      }
+      return '';
+    };
+    const render = () => {
+      steps.forEach((s, i) => s.classList.toggle('active', i === cur));
+      review.hidden = cur !== steps.length;
+      back.hidden = cur === 0;
+      next.hidden = cur === steps.length;
+      next.textContent = cur === steps.length - 1 ? 'Review →' : 'Next →';
+      dots.forEach((li, i) => li.classList.toggle('on', i <= cur));
+      if (cur === steps.length) {
+        sum.innerHTML = '';
+        lines(data()).forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; sum.append(dt, dd); });
+      }
+    };
+    const go = n => { cur = n; showMsg(msg, ''); render(); const top = form.getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' }); };
+    next.addEventListener('click', () => { const e = checkStep(cur); if (e) return showMsg(msg, e, true); go(cur + 1); });
+    back.addEventListener('click', () => go(cur - 1));
+    form.addEventListener('submit', e => { e.preventDefault(); next.click(); });
+    const text = () => ['Hello Petra Education Centre, I would like to apply for admission for 2027 and book an interview.', '']
+      .concat(lines(data()).map(([k, v]) => `${k}: ${String(v).trim()}`)).join('\n');
+    form.querySelector('[data-send="wa"]').addEventListener('click', () => {
+      window.open(waLink(text()), '_blank', 'noopener');
+      showMsg(msg, 'Thank you! WhatsApp should open with your application ready to send. Press send in WhatsApp to submit it.');
+    });
+    form.querySelector('[data-send="mail"]').addEventListener('click', e => {
+      e.currentTarget.href = 'mailto:info@petraschoolsirisia.sc.ke?cc=petraschoolke@gmail.com&subject=' +
+        encodeURIComponent('Admission application 2027: ' + (data().grade || '')) + '&body=' + encodeURIComponent(text());
+      showMsg(msg, 'Your email app should open with the application ready to send.');
+    });
+    render();
+  });
+
+  // ---------- Fee structure request (no gate: fees stay visible on the page) ----------
+  document.querySelectorAll('form.fee-form').forEach(form => {
+    const msg = form.querySelector('.form-msg');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      if (!d.name?.trim()) return showMsg(msg, 'Please enter your name.', true);
+      if (!validPhone(d.phone)) return showMsg(msg, 'Please enter a valid Kenyan phone number, e.g. 0712 345 678.', true);
+      if (!d.grade || !d.mode) return showMsg(msg, 'Please choose the grade and day or boarding.', true);
+      const t = [`Hello Petra Education Centre, please send me the 2027 fee structure for ${d.grade} (${d.mode}).`,
+        `Name: ${d.name.trim()}`, `Phone: ${d.phone.trim()}`, d.visit ? 'I would also like to book a school visit or interview.' : null].filter(Boolean).join('\n');
+      window.open(waLink(t), '_blank', 'noopener');
+      showMsg(msg, 'Thank you! WhatsApp should open with your request ready to send.');
+    });
+  });
+
   // Copy buttons (account numbers)
   document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
     const text = btn.dataset.copy;
