@@ -748,3 +748,19 @@
 .poster-stack:has(.p-solo){aspect-ratio:auto;display:flex;flex-direction:column;align-items:center}
 .poster.p-solo{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:min(78%,420px);transform:rotate(-2deg)}
 .poster-stack:has(.p-solo) .stack-hint{position:static;margin-top:1.2rem}
+
+/* ================= Round 11: long emails must never widen the page ================= */
+a[href^="mailto:"]{overflow-wrap:anywhere;word-break:break-word}
+.info>div,.info>div>span,.contact-card,.split>*,.join-grid>*,.wrap>*{min-width:0}
+.info .phones{display:flex;flex-direction:column}
+.breakdown .box,.pay .box{min-width:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media (max-width:420px){
+  .fees-t th,.fees-t td{padding:.5rem .4rem;font-size:.78rem}
+  .breakdown .box{padding:1rem .8rem}
+  .ctable th,.ctable td{padding:.45rem .35rem}
+  .ctable td.box,.ctable th.box{width:34px}
+}
+.cal-wrap,.tscroll{min-width:0;max-width:100%}
+*:has(> .cal-wrap),*:has(> .tscroll){min-width:0}
+p,li,h2,td{overflow-wrap:anywhere}
