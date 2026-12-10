@@ -1,5 +1,9 @@
 PETRA EDUCATION CENTRE – WEBSITE
 ================================
+Live at: https://petraschoolsirisia.sc.ke
+Source:  https://github.com/joelkhamala/PetraSchoolOfficial (GitHub Pages, main branch)
+
+Keep the CNAME file in the repository: it connects GitHub Pages to the domain.
 
 IMPORTANT: UNZIP (EXTRACT) THE WHOLE FOLDER FIRST.
 Do not open the pages from inside the zip, or the pictures will not show.
