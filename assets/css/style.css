@@ -940,3 +940,7 @@ label.check a{color:var(--maroon)}
 @media (max-width:420px){.areas li{grid-template-columns:minmax(0,8.5rem) 1fr 2rem;font-size:.8rem}.dist span b{font-size:.66rem}.dist em{display:none}.rs{padding:1.1rem}}
 @media (prefers-reduced-motion:reduce){.a-bar i{transform:none;transition:none}}
 @media print{.a-bar i{transform:none}}
+
+/* ================= Round 15: keep the white "admissions open" pill readable on hover/tap ================= */
+.topbar .tb-flag:hover,.topbar .tb-flag:focus-visible,.topbar .tb-flag:active{background:var(--maroon-tint);color:var(--maroon-dark);text-decoration:none}
+.topbar .tb-flag:focus-visible{outline:2px solid #fff;outline-offset:2px}
