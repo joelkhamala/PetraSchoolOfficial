@@ -30,6 +30,13 @@
     <image:image><image:loc>https://www.petraschoolsirisia.sc.ke/images/class-assembly.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.petraschoolsirisia.sc.ke/results.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.petraschoolsirisia.sc.ke/images/new-img-20230202-090932-746.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.petraschoolsirisia.sc.ke/programmes.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
